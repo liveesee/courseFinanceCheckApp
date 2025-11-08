@@ -1,0 +1,3 @@
+-- MySQL Dump
+SET FOREIGN_KEY_CHECKS = 0;
+

@@ -1,0 +1,244 @@
+@startuml Диаграмма последовательности - Создание транзакции
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 10
+skinparam maxmessagesize 60
+skinparam sequenceParticipant underline
+skinparam ParticipantPadding 20
+skinparam BoxPadding 10
+
+title Создание транзакции (дохода/расхода)\nСистема учета личного бюджета
+
+actor Пользователь as User
+participant "TransactionsController\n(JavaFX)" as UI
+participant "CreateTransactionController\n(JavaFX)" as CreateUI
+participant "TransactionService\n(Client)" as TransactionService
+participant "ServerClient\n(Network)" as Client
+participant "ClientHandler\n(Server)" as Handler
+participant "RequestHandler\n(Server)" as RequestHandler
+participant "AccountDAO\n(Server)" as AccountDAO
+participant "CategoryDAO\n(Server)" as CategoryDAO
+participant "TransactionDAO\n(Server)" as TransactionDAO
+database "MySQL Database" as DB
+
+== Инициализация формы ==
+
+User -> UI: Нажимает кнопку "Создать транзакцию"
+activate UI
+
+UI -> CreateUI: Открывает CreateTransactionView
+activate CreateUI
+
+CreateUI -> TransactionService: Загружает список счетов
+activate TransactionService
+TransactionService -> Client: GET_ACCOUNTS
+Client --> TransactionService: Список счетов
+TransactionService --> CreateUI: AccountDTO[]
+deactivate TransactionService
+
+CreateUI -> TransactionService: Загружает категории по типу
+activate TransactionService
+TransactionService -> Client: GET_CATEGORIES_BY_TYPE
+Client --> TransactionService: Список категорий
+TransactionService --> CreateUI: CategoryDTO[]
+deactivate TransactionService
+
+CreateUI --> UI: Форма готова к заполнению
+deactivate UI
+
+== Заполнение формы ==
+
+User -> CreateUI: Заполняет форму\n(счет, категория, сумма, описание, дата)
+activate CreateUI
+
+note right of CreateUI
+  - Выбирает счет из ComboBox
+  - Выбирает категорию из ComboBox
+  - Вводит сумму
+  - Вводит описание (опционально)
+  - Выбирает дату
+end note
+
+== Валидация и отправка ==
+
+User -> CreateUI: Нажимает кнопку "Создать"
+activate CreateUI
+
+CreateUI -> CreateUI: Валидация на клиенте\n(проверка всех полей)
+
+alt Валидация не прошла
+    CreateUI --> User: Показывает ошибку валидации
+    deactivate CreateUI
+else Валидация прошла успешно
+    CreateUI -> TransactionService: createTransaction(\n  accountId, categoryId,\n  amount, type,\n  description, date\n)
+    activate TransactionService
+    
+    TransactionService -> TransactionService: Формирует запрос\nCREATE_TRANSACTION|userId|accountId|...\n
+    TransactionService -> Client: sendRequest(Protocol.CREATE_TRANSACTION, ...)
+    activate Client
+    
+    Client -> Handler: TCP Socket: отправка запроса
+    activate Handler
+    
+    Handler -> Handler: Парсинг запроса\n(разделение по разделителю "|")
+    
+    Handler -> RequestHandler: handleCreateTransaction(\n  userId, accountId, categoryId,\n  amount, type, description, dateStr\n)
+    activate RequestHandler
+    
+    == Валидация на сервере ==
+    
+    RequestHandler -> RequestHandler: Проверка: amount > 0
+    RequestHandler -> RequestHandler: Проверка: type IN ('INCOME', 'EXPENSE')
+    
+    == Проверка существования счета ==
+    
+    RequestHandler -> AccountDAO: findById(accountId)
+    activate AccountDAO
+    AccountDAO -> DB: SELECT * FROM accounts WHERE id = ?
+    activate DB
+    DB --> AccountDAO: Результат запроса
+    deactivate DB
+    AccountDAO --> RequestHandler: Account или null
+    deactivate AccountDAO
+    
+    alt Счет не найден или не принадлежит пользователю
+        RequestHandler --> Handler: ERROR: "Счет не найден..."
+        Handler --> Client: ERROR ответ
+        Client --> TransactionService: ERROR ответ
+        TransactionService --> CreateUI: false (ошибка)
+        CreateUI --> User: Показывает ошибку
+        deactivate RequestHandler
+        deactivate Handler
+        deactivate Client
+        deactivate TransactionService
+        deactivate CreateUI
+    else Счет найден
+        == Проверка существования категории ==
+        
+        RequestHandler -> CategoryDAO: findById(categoryId)
+        activate CategoryDAO
+        CategoryDAO -> DB: SELECT * FROM categories WHERE id = ?
+        activate DB
+        DB --> CategoryDAO: Результат запроса
+        deactivate DB
+        CategoryDAO --> RequestHandler: Category или null
+        deactivate CategoryDAO
+        
+        alt Категория не найдена или не принадлежит пользователю
+            RequestHandler --> Handler: ERROR: "Категория не найдена..."
+            Handler --> Client: ERROR ответ
+            Client --> TransactionService: ERROR ответ
+            TransactionService --> CreateUI: false (ошибка)
+            CreateUI --> User: Показывает ошибку
+            deactivate RequestHandler
+            deactivate Handler
+            deactivate Client
+            deactivate TransactionService
+            deactivate CreateUI
+        else Категория найдена
+            RequestHandler -> RequestHandler: Проверка соответствия типов:\ncategory.type == transaction.type
+            
+            alt Типы не совпадают
+                RequestHandler --> Handler: ERROR: "Тип категории не соответствует..."
+                Handler --> Client: ERROR ответ
+                Client --> TransactionService: ERROR ответ
+                TransactionService --> CreateUI: false (ошибка)
+                CreateUI --> User: Показывает ошибку
+                deactivate RequestHandler
+                deactivate Handler
+                deactivate Client
+                deactivate TransactionService
+                deactivate CreateUI
+            else Типы совпадают
+                == Расчет нового баланса ==
+                
+                RequestHandler -> RequestHandler: Расчет баланса:\nif (type == "INCOME"):\n  newBalance = account.balance + amount\nelse if (type == "EXPENSE"):\n  if (account.balance < amount):\n    return ERROR\n  newBalance = account.balance - amount
+                
+                alt Недостаточно средств (для расходов)
+                    RequestHandler --> Handler: ERROR: "Недостаточно средств на счете"
+                    Handler --> Client: ERROR ответ
+                    Client --> TransactionService: ERROR ответ
+                    TransactionService --> CreateUI: false (ошибка)
+                    CreateUI --> User: Показывает ошибку
+                    deactivate RequestHandler
+                    deactivate Handler
+                    deactivate Client
+                    deactivate TransactionService
+                    deactivate CreateUI
+                else Баланс достаточен
+                    == Создание транзакции в БД ==
+                    
+                    RequestHandler -> RequestHandler: Создание объекта Transaction
+                    
+                    RequestHandler -> TransactionDAO: createTransaction(transaction)
+                    activate TransactionDAO
+                    TransactionDAO -> DB: INSERT INTO transactions\n(user_id, account_id, category_id,\n type, amount, description,\n transaction_date)\nVALUES (?, ?, ?, ?, ?, ?, ?)
+                    activate DB
+                    DB -> DB: Вставка записи в таблицу transactions
+                    DB --> TransactionDAO: Результат (rows affected)
+                    deactivate DB
+                    TransactionDAO --> RequestHandler: true/false (успех)
+                    deactivate TransactionDAO
+                    
+                    alt Ошибка создания транзакции
+                        RequestHandler --> Handler: ERROR: "Ошибка при создании транзакции"
+                        Handler --> Client: ERROR ответ
+                        Client --> TransactionService: ERROR ответ
+                        TransactionService --> CreateUI: false (ошибка)
+                        CreateUI --> User: Показывает ошибку
+                        deactivate RequestHandler
+                        deactivate Handler
+                        deactivate Client
+                        deactivate TransactionService
+                        deactivate CreateUI
+                    else Транзакция создана успешно
+                        == Обновление баланса счета ==
+                        
+                        RequestHandler -> AccountDAO: updateBalance(accountId, newBalance)
+                        activate AccountDAO
+                        AccountDAO -> DB: UPDATE accounts\nSET balance = ?\nWHERE id = ?
+                        activate DB
+                        DB -> DB: Обновление баланса счета
+                        DB --> AccountDAO: Результат (rows affected)
+                        deactivate DB
+                        AccountDAO --> RequestHandler: true/false (успех)
+                        deactivate AccountDAO
+                        
+                        RequestHandler --> Handler: OK: "Транзакция создана"
+                        deactivate RequestHandler
+                        
+                        Handler --> Client: OK ответ
+                        deactivate Handler
+                        
+                        Client --> TransactionService: OK ответ
+                        deactivate Client
+                        
+                        TransactionService --> CreateUI: true (успех)
+                        deactivate TransactionService
+                        
+                        CreateUI -> CreateUI: Показывает уведомление об успехе
+                        CreateUI -> CreateUI: Закрывает окно
+                        CreateUI --> UI: Окно закрыто
+                        activate UI
+                        
+                        UI -> TransactionService: Обновляет список транзакций
+                        activate TransactionService
+                        TransactionService -> Client: GET_TRANSACTIONS
+                        Client --> TransactionService: Список транзакций
+                        TransactionService --> UI: Обновленный список
+                        deactivate TransactionService
+                        
+                        UI --> User: Отображает обновленный список транзакций
+                        deactivate UI
+                        deactivate CreateUI
+                    end
+                end
+            end
+        end
+    end
+end
+
+@enduml
+

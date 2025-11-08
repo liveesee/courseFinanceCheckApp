@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.client.controller.MainController">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+         <menus>
+            <Menu mnemonicParsing="false" text="Файл">
+               <items>
+                  <MenuItem fx:id="exitMenuItem" mnemonicParsing="false" onAction="#handleExit" text="Выход" />
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Помощь">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="О программе" />
+               </items>
+            </Menu>
+         </menus>
+      </MenuBar>
+   </top>
+   <left>
+      <VBox fx:id="sidebar" prefWidth="200.0" spacing="10.0" styleClass="sidebar">
+         <padding>
+            <Insets bottom="15.0" left="10.0" right="10.0" top="0.0" />
+         </padding>
+         <children>
+            <Label text="Меню" styleClass="sidebar-title">
+               <VBox.margin>
+                  <Insets bottom="15.0" left="16.0" top="25.0" />
+               </VBox.margin>
+            </Label>
+            <Separator />
+            <Button fx:id="accountsButton" mnemonicParsing="false" onAction="#showAccounts" prefWidth="180.0" styleClass="sidebar-button" text="Счета" />
+            <Button fx:id="categoriesButton" mnemonicParsing="false" onAction="#showCategories" prefWidth="180.0" styleClass="sidebar-button" text="Категории" />
+            <Button fx:id="transactionsButton" mnemonicParsing="false" onAction="#showTransactions" prefWidth="180.0" styleClass="sidebar-button" text="Транзакции" />
+            <Button fx:id="budgetsButton" mnemonicParsing="false" onAction="#showBudgets" prefWidth="180.0" styleClass="sidebar-button" text="Бюджеты" />
+            <Button fx:id="analyticsButton" mnemonicParsing="false" onAction="#showAnalytics" prefWidth="180.0" styleClass="sidebar-button" text="Аналитика" />
+            <Button fx:id="usersManagementButton" mnemonicParsing="false" onAction="#showUsersManagement" prefWidth="180.0" styleClass="sidebar-button" text="Пользователи" visible="false" managed="false" />
+            <Button fx:id="settingsButton" mnemonicParsing="false" onAction="#showSettings" prefWidth="180.0" styleClass="sidebar-button" text="Настройки" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <StackPane fx:id="contentPane" />
+   </center>
+</BorderPane>
+

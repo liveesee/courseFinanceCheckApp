@@ -1,0 +1,255 @@
+@startuml Даталогическая модель данных - Система учета личного бюджета (MySQL)
+
+!define PK(x) <b>x</b>
+!define FK(x) <i>x</i>
+!define UK(x) <u>x</u>
+
+skinparam linetype ortho
+skinparam roundcorner 10
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 10
+
+' Определение цветов для различных типов сущностей
+skinparam entity {
+    BackgroundColor #FFF4E6
+    BorderColor #FF6B35
+    FontSize 11
+    FontStyle bold
+}
+skinparam relationship {
+    FontSize 10
+}
+
+' ============================================
+' ТАБЛИЦЫ (СУБД MySQL)
+' ============================================
+
+entity "users" as users {
+    * PK(id) : INT <<PK,AUTO_INCREMENT>>
+    --
+    * UK(username) : VARCHAR(255) <<UNIQUE,NOT NULL>>
+    * UK(email) : VARCHAR(255) <<UNIQUE,NOT NULL>>
+    * password : VARCHAR(255) <<NOT NULL>>
+    * role : VARCHAR(10) <<DEFAULT 'USER'>>
+    * default_currency : VARCHAR(10) <<DEFAULT 'BYN'>>
+    * created_at : TIMESTAMP <<DEFAULT CURRENT_TIMESTAMP>>
+    --
+    **Индексы:**
+    idx_users_role (role)
+    --
+    **Ограничения:**
+    CHECK(role IN ('ADMIN', 'USER'))
+}
+
+entity "accounts" as accounts {
+    * PK(id) : INT <<PK,AUTO_INCREMENT>>
+    --
+    * FK(user_id) : INT <<NOT NULL>>
+    * name : VARCHAR(255) <<NOT NULL>>
+    * account_type : VARCHAR(50) <<NOT NULL>>
+    * balance : DECIMAL(15,2) <<DEFAULT 0.0>>
+    * currency : VARCHAR(10) <<DEFAULT 'RUB'>>
+    * created_at : TIMESTAMP <<DEFAULT CURRENT_TIMESTAMP>>
+    --
+    **Индексы:**
+    idx_accounts_user_id (user_id)
+    --
+    **Внешние ключи:**
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+}
+
+entity "categories" as categories {
+    * PK(id) : INT <<PK,AUTO_INCREMENT>>
+    --
+    * FK(user_id) : INT <<NOT NULL>>
+    * name : VARCHAR(255) <<NOT NULL>>
+    * type : VARCHAR(10) <<NOT NULL>>
+    * description : TEXT
+    * created_at : TIMESTAMP <<DEFAULT CURRENT_TIMESTAMP>>
+    --
+    **Индексы:**
+    idx_categories_user_id (user_id)
+    --
+    **Ограничения:**
+    UNIQUE(user_id, name)
+    CHECK(type IN ('INCOME', 'EXPENSE'))
+    --
+    **Внешние ключи:**
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+}
+
+entity "transactions" as transactions {
+    * PK(id) : INT <<PK,AUTO_INCREMENT>>
+    --
+    * FK(user_id) : INT <<NOT NULL>>
+    * FK(account_id) : INT <<NOT NULL>>
+    * FK(category_id) : INT <<NOT NULL>>
+    * type : VARCHAR(10) <<NOT NULL>>
+    * amount : DECIMAL(15,2) <<NOT NULL>>
+    * description : TEXT
+    * transaction_date : TIMESTAMP <<DEFAULT CURRENT_TIMESTAMP>>
+    --
+    **Индексы:**
+    idx_transactions_user_id (user_id)
+    idx_transactions_account_id (account_id)
+    idx_transactions_category_id (category_id)
+    idx_transactions_date (transaction_date)
+    --
+    **Ограничения:**
+    CHECK(type IN ('INCOME', 'EXPENSE'))
+    CHECK(amount > 0)
+    --
+    **Внешние ключи:**
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+}
+
+entity "budgets" as budgets {
+    * PK(id) : INT <<PK,AUTO_INCREMENT>>
+    --
+    * FK(user_id) : INT <<NOT NULL>>
+    * name : VARCHAR(255) <<NOT NULL>>
+    * start_date : DATE <<NOT NULL>>
+    * end_date : DATE <<NOT NULL>>
+    * total_amount : DECIMAL(15,2) <<NOT NULL>>
+    * currency : VARCHAR(10) <<DEFAULT 'RUB'>>
+    o FK(category_id) : INT <<NULL>>
+    * created_at : TIMESTAMP <<DEFAULT CURRENT_TIMESTAMP>>
+    --
+    **Индексы:**
+    idx_budgets_user_id (user_id)
+    --
+    **Ограничения:**
+    CHECK(total_amount > 0)
+    --
+    **Внешние ключи:**
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
+}
+
+' ============================================
+' СВЯЗИ (ОТНОШЕНИЯ)
+' ============================================
+
+' Связи users с другими таблицами
+users ||--o{ accounts : "FOREIGN KEY\nON DELETE CASCADE"
+users ||--o{ categories : "FOREIGN KEY\nON DELETE CASCADE"
+users ||--o{ transactions : "FOREIGN KEY\nON DELETE CASCADE"
+users ||--o{ budgets : "FOREIGN KEY\nON DELETE CASCADE"
+
+' Связи accounts с transactions
+accounts ||--o{ transactions : "FOREIGN KEY\nON DELETE CASCADE"
+
+' Связи categories с transactions
+categories ||--o{ transactions : "FOREIGN KEY\nON DELETE CASCADE"
+
+' Связи categories с budgets (необязательная)
+categories }o--|| budgets : "FOREIGN KEY\nON DELETE SET NULL"
+
+' ============================================
+' ЛЕГЕНДА
+' ============================================
+
+legend right
+    |= Обозначения =|
+    | PK | Первичный ключ (Primary Key) |
+    | FK | Внешний ключ (Foreign Key) |
+    | UK | Уникальный ключ (Unique Key) |
+    | AUTO_INCREMENT | Автоинкремент |
+    | NOT NULL | Обязательное поле |
+    | NULL | Необязательное поле |
+    | DEFAULT | Значение по умолчанию |
+    | CHECK | Проверочное ограничение |
+    | UNIQUE | Уникальное ограничение |
+    | CASCADE | Каскадное удаление |
+    | SET NULL | Установка NULL при удалении |
+    | INT | Целое число (MySQL) |
+    | VARCHAR(n) | Строка переменной длины (n символов) |
+    | TEXT | Текст неограниченной длины |
+    | DECIMAL(p,s) | Десятичное число (p - точность, s - масштаб) |
+    | DATE | Дата |
+    | TIMESTAMP | Дата и время |
+endlegend
+
+' ============================================
+' ПРИМЕЧАНИЯ
+' ============================================
+
+note right of users
+    **Таблица: users**
+    
+    **СУБД:** MySQL
+    
+    Хранит информацию о пользователях системы.
+    - id: первичный ключ с автоинкрементом
+    - username и email: уникальные поля
+    - role: по умолчанию 'USER', может быть 'ADMIN'
+    - default_currency: валюта по умолчанию (BYN)
+    - created_at: автоматически устанавливается при создании
+    
+    **Индексы:**
+    - idx_users_role: для быстрого поиска по роли
+end note
+
+note right of transactions
+    **Таблица: transactions**
+    
+    **СУБД:** MySQL
+    
+    Хранит все финансовые операции (доходы и расходы).
+    - amount: проверяется, что > 0
+    - type: проверяется, что IN ('INCOME', 'EXPENSE')
+    - Все внешние ключи с каскадным удалением
+    
+    **Индексы:**
+    - idx_transactions_user_id: для фильтрации по пользователю
+    - idx_transactions_account_id: для фильтрации по счету
+    - idx_transactions_category_id: для фильтрации по категории
+    - idx_transactions_date: для сортировки и фильтрации по дате
+end note
+
+note right of budgets
+    **Таблица: budgets**
+    
+    **СУБД:** MySQL
+    
+    Представляет периодические бюджеты пользователя.
+    - category_id: необязательное поле (NULL)
+    - При удалении категории category_id устанавливается в NULL
+    - total_amount: проверяется, что > 0
+    
+    **Индексы:**
+    - idx_budgets_user_id: для быстрого поиска бюджетов пользователя
+end note
+
+note bottom of categories
+    **Таблица: categories**
+    
+    **СУБД:** MySQL
+    
+    Хранит категории доходов и расходов.
+    - UNIQUE(user_id, name): уникальная комбинация пользователя и названия
+    - type: проверяется, что IN ('INCOME', 'EXPENSE')
+    
+    **Индексы:**
+    - idx_categories_user_id: для быстрого поиска категорий пользователя
+end note
+
+note bottom of accounts
+    **Таблица: accounts**
+    
+    **СУБД:** MySQL
+    
+    Хранит счета пользователей (кошельки, банковские счета).
+    - balance: по умолчанию 0.0
+    - currency: по умолчанию 'RUB'
+    - При удалении пользователя все его счета удаляются автоматически
+    
+    **Индексы:**
+    - idx_accounts_user_id: для быстрого поиска счетов пользователя
+end note
+
+@enduml
+

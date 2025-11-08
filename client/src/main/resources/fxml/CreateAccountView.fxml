@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" styleClass="form-panel" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.client.controller.CreateAccountController">
+   <children>
+      <Label styleClass="header" text="Создать новый счет" />
+      <Separator />
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Название счета:" />
+            <TextField fx:id="nameField" prefWidth="200.0" />
+         </children>
+      </HBox>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Тип счета:" />
+            <ComboBox fx:id="typeComboBox" prefWidth="200.0" />
+         </children>
+      </HBox>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Баланс:" />
+            <TextField fx:id="balanceField" prefWidth="200.0" />
+         </children>
+      </HBox>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Валюта:" />
+            <ComboBox fx:id="currencyComboBox" prefWidth="200.0" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Button fx:id="createButton" mnemonicParsing="false" onAction="#handleCreate" prefWidth="100.0" styleClass="create" text="Создать" />
+            <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleCancel" prefWidth="100.0" styleClass="secondary" text="Отмена" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+</VBox>
+

@@ -1,0 +1,339 @@
+@startuml Диаграмма классов - Сервер
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+skinparam shadowing false
+
+title Диаграмма классов - Серверная часть
+
+package "org.example.server" {
+    
+    class Server {
+        - ServerConfig config
+        - DatabaseManager dbManager
+        - UserDAO userDAO
+        - AccountDAO accountDAO
+        - CategoryDAO categoryDAO
+        - TransactionDAO transactionDAO
+        - BudgetDAO budgetDAO
+        - ExcelReportService excelReportService
+        - BackupService backupService
+        - AnalyticsService analyticsService
+        - ServerSocket serverSocket
+        - ExecutorService threadPool
+        - ConcurrentHashMap<Integer, ClientHandler> activeClients
+        - AtomicBoolean isRunning
+        + start()
+        + stop()
+        + getActiveClientsCount() : int
+        + main(String[] args)
+    }
+    
+    class ClientHandler {
+        - Socket clientSocket
+        - int clientId
+        - RequestHandler requestHandler
+        - PrintWriter out
+        - BufferedReader in
+        - boolean isRunning
+        - Integer currentUserId
+        + run()
+        - processRequest(String request) : String
+        - sendResponse(String response)
+        - closeConnection()
+        + disconnect()
+    }
+    
+    class ServerConfig {
+        - int port
+        - String dbHost
+        - int dbPort
+        - String dbName
+        - String dbUser
+        - String dbPassword
+        + getPort() : int
+        + setPort(int port)
+        + getDbHost() : String
+        + getDbPassword() : String
+    }
+}
+
+package "org.example.server.handler" {
+    
+    class RequestHandler {
+        - UserDAO userDAO
+        - AccountDAO accountDAO
+        - CategoryDAO categoryDAO
+        - TransactionDAO transactionDAO
+        - BudgetDAO budgetDAO
+        - ExcelReportService excelReportService
+        - BackupService backupService
+        - AnalyticsService analyticsService
+        + handleLogin(String username, String password) : String
+        + handleRegister(String username, String email, String password) : String
+        + handleCreateAccount(int userId, String name, String type, double balance, String currency) : String
+        + handleGetAccounts(int userId) : String
+        + handleCreateCategory(int userId, String name, String type, String description) : String
+        + handleGetCategories(int userId) : String
+        + handleCreateTransaction(int userId, int accountId, int categoryId, double amount, String type, String description, String dateStr) : String
+        + handleGetTransactions(int userId) : String
+        + handleCreateBudget(int userId, String name, String startDate, String endDate, double totalAmount, String currency, Integer categoryId) : String
+        + handleGetBudgets(int userId) : String
+        - isAdmin(int userId) : boolean
+        - formatAccountsList(List<Account> accounts) : String
+        - formatCategoriesList(List<Category> categories) : String
+        - formatTransactionsList(List<Transaction> transactions) : String
+        - formatBudgetsList(List<Budget> budgets) : String
+    }
+}
+
+package "org.example.server.model" {
+    
+    class User {
+        - int id
+        - String username
+        - String email
+        - String password
+        - String role
+        - String defaultCurrency
+        - LocalDateTime createdAt
+        + getId() : int
+        + getUsername() : String
+        + getEmail() : String
+        + getPassword() : String
+        + getRole() : String
+        + isAdmin() : boolean
+    }
+    
+    class Account {
+        - int id
+        - int userId
+        - String name
+        - String type
+        - double balance
+        - String currency
+        + getId() : int
+        + getUserId() : int
+        + getName() : String
+        + getType() : String
+        + getBalance() : double
+        + getCurrency() : String
+    }
+    
+    class Category {
+        - int id
+        - int userId
+        - String name
+        - String type
+        - String description
+        + getId() : int
+        + getUserId() : int
+        + getName() : String
+        + getType() : String
+    }
+    
+    class Transaction {
+        - int id
+        - int userId
+        - int accountId
+        - int categoryId
+        - double amount
+        - String type
+        - String description
+        - LocalDateTime transactionDate
+        + getId() : int
+        + getUserId() : int
+        + getAccountId() : int
+        + getCategoryId() : int
+        + getAmount() : double
+        + getType() : String
+    }
+    
+    class Budget {
+        - int id
+        - int userId
+        - String name
+        - LocalDate startDate
+        - LocalDate endDate
+        - double totalAmount
+        - String currency
+        - Integer categoryId
+        + getId() : int
+        + getUserId() : int
+        + getName() : String
+        + getTotalAmount() : double
+    }
+}
+
+package "org.example.server.database" {
+    
+    class DatabaseManager {
+        - Connection connection
+        - String dbUrl
+        - String dbHost
+        - int dbPort
+        - String dbName
+        + getInstance(String dbHost, int dbPort, String dbName, String dbUser, String dbPassword) : DatabaseManager
+        + getConnection() : Connection
+        + close()
+        - initializeDatabase()
+        - createTables()
+    }
+}
+
+package "org.example.server.database.dao" {
+    
+    class UserDAO {
+        - DatabaseManager dbManager
+        + createUser(User user) : boolean
+        + findById(int id) : User
+        + authenticate(String username, String password) : User
+        + existsByUsername(String username) : boolean
+        + existsByEmail(String email) : boolean
+        + updateUser(User user) : boolean
+        + deleteUser(int id) : boolean
+        + getAllUsers() : List<User>
+    }
+    
+    class AccountDAO {
+        - DatabaseManager dbManager
+        + createAccount(Account account) : boolean
+        + findById(int id) : Account
+        + findByUserId(int userId) : List<Account>
+        + updateAccount(Account account) : boolean
+        + updateBalance(int accountId, double newBalance) : boolean
+        + deleteAccount(int id) : boolean
+        + searchAccounts(int userId, String searchTerm, String sortBy, String sortOrder) : List<Account>
+    }
+    
+    class CategoryDAO {
+        - DatabaseManager dbManager
+        + createCategory(Category category) : boolean
+        + findById(int id) : Category
+        + findByUserId(int userId) : List<Category>
+        + findByUserIdAndType(int userId, String type) : List<Category>
+        + updateCategory(Category category) : boolean
+        + deleteCategory(int id) : boolean
+    }
+    
+    class TransactionDAO {
+        - DatabaseManager dbManager
+        + createTransaction(Transaction transaction) : boolean
+        + findById(int id) : Transaction
+        + findByUserId(int userId) : List<Transaction>
+        + findByAccountId(int accountId) : List<Transaction>
+        + findByCategoryId(int categoryId) : List<Transaction>
+        + getTotalByCategoryAndPeriod(int categoryId, String startDate, String endDate) : double
+        + updateTransaction(Transaction transaction) : boolean
+        + deleteTransaction(int id) : boolean
+    }
+    
+    class BudgetDAO {
+        - DatabaseManager dbManager
+        + createBudget(Budget budget) : boolean
+        + findById(int id) : Budget
+        + findByUserId(int userId) : List<Budget>
+        + updateBudget(Budget budget) : boolean
+        + deleteBudget(int id) : boolean
+    }
+}
+
+package "org.example.server.service" {
+    
+    class AnalyticsService {
+        - TransactionDAO transactionDAO
+        - CategoryDAO categoryDAO
+        + getExpensesByCategory(int userId, String startDate, String endDate) : Map<String, Double>
+        + getIncomeByCategory(int userId, String startDate, String endDate) : Map<String, Double>
+        + getMonthlyStatistics(int userId, int months) : Map<String, Map<String, Double>>
+        + getSpendingTrend(int userId, int days) : Map<String, Double>
+    }
+    
+    class BackupService {
+        - DatabaseManager dbManager
+        + createBackup(String backupDir) : String
+        + restoreBackup(String backupFilePath) : boolean
+    }
+    
+    class ExcelReportService {
+        - TransactionDAO transactionDAO
+        + generateReport(int userId, String startDate, String endDate, String filePath) : boolean
+    }
+}
+
+package "org.example.server.util" {
+    
+    class Protocol {
+        {static} + String LOGIN
+        {static} + String REGISTER
+        {static} + String CREATE_ACCOUNT
+        {static} + String GET_ACCOUNTS
+        {static} + String CREATE_TRANSACTION
+        {static} + String GET_TRANSACTIONS
+        {static} + String OK
+        {static} + String ERROR
+        {static} + String DELIMITER
+    }
+}
+
+' Связи
+
+Server --> ServerConfig
+Server --> DatabaseManager
+Server --> UserDAO
+Server --> AccountDAO
+Server --> CategoryDAO
+Server --> TransactionDAO
+Server --> BudgetDAO
+Server --> ExcelReportService
+Server --> BackupService
+Server --> AnalyticsService
+Server --> ClientHandler
+
+ClientHandler --> RequestHandler
+
+RequestHandler --> UserDAO
+RequestHandler --> AccountDAO
+RequestHandler --> CategoryDAO
+RequestHandler --> TransactionDAO
+RequestHandler --> BudgetDAO
+RequestHandler --> ExcelReportService
+RequestHandler --> BackupService
+RequestHandler --> AnalyticsService
+RequestHandler --> Protocol
+
+UserDAO --> DatabaseManager
+AccountDAO --> DatabaseManager
+CategoryDAO --> DatabaseManager
+TransactionDAO --> DatabaseManager
+BudgetDAO --> DatabaseManager
+
+UserDAO --> User
+AccountDAO --> Account
+CategoryDAO --> Category
+TransactionDAO --> Transaction
+BudgetDAO --> Budget
+
+AnalyticsService --> TransactionDAO
+AnalyticsService --> CategoryDAO
+ExcelReportService --> TransactionDAO
+BackupService --> DatabaseManager
+
+RequestHandler --> User
+RequestHandler --> Account
+RequestHandler --> Category
+RequestHandler --> Transaction
+RequestHandler --> Budget
+
+User "1" --> "0..*" Account : имеет
+User "1" --> "0..*" Category : имеет
+User "1" --> "0..*" Transaction : совершает
+User "1" --> "0..*" Budget : планирует
+Account "1" --> "0..*" Transaction : используется в
+Category "1" --> "0..*" Transaction : классифицирует
+Category "0..1" --> "0..*" Budget : может быть связана
+
+@enduml
+

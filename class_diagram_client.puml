@@ -1,0 +1,325 @@
+@startuml Диаграмма классов - Клиент
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+skinparam shadowing false
+
+title Диаграмма классов - Клиентская часть
+
+package "org.example.client" {
+    
+    class MainApp {
+        {static} - MainApp instance
+        {static} - ServerClient serverClient
+        {static} - AuthService authService
+        {static} - AccountService accountService
+        {static} - CategoryService categoryService
+        {static} - TransactionService transactionService
+        {static} - BudgetService budgetService
+        {static} - AnalyticsService analyticsService
+        {static} - UserService userService
+        {static} - MainController mainController
+        + start(Stage primaryStage)
+        + showMainWindow(Stage authStage)
+        + showAuthWindow()
+        + stop()
+        {static} + getServerClient() : ServerClient
+        {static} + getAuthService() : AuthService
+        {static} + getAccountService() : AccountService
+    }
+}
+
+package "org.example.client.controller" {
+    
+    class MainController {
+        - VBox sidebar
+        - StackPane contentPane
+        - Button accountsButton
+        - Button categoriesButton
+        - Button transactionsButton
+        - Button budgetsButton
+        - Button analyticsButton
+        - Button settingsButton
+        + initialize(URL location, ResourceBundle resources)
+        - loadView(String fxmlPath)
+        + setMainStage(Stage stage)
+    }
+    
+    class AuthController {
+        - TextField loginUsernameField
+        - TextField loginPasswordField
+        - Button loginButton
+        - MainApp mainApp
+        - Stage authStage
+        + handleLogin()
+        + handleRegister()
+        + setMainApp(MainApp mainApp)
+        + setAuthStage(Stage authStage)
+    }
+    
+    class AccountsController {
+        - AccountService accountService
+        - ServerClient serverClient
+        - AccountDTO selectedAccount
+        + initialize(URL location, ResourceBundle resources)
+        - handleCreateAccount()
+        - handleDeleteAccount()
+        - loadAccounts()
+        - displayAccounts(List<AccountDTO> accounts)
+    }
+    
+    class TransactionsController {
+        - TransactionService transactionService
+        - CategoryService categoryService
+        - AccountService accountService
+        - String currentTransactionType
+        + initialize(URL location, ResourceBundle resources)
+        - handleCreateTransaction()
+        - handleDeleteTransaction()
+        - loadTransactionsByType(String type)
+    }
+    
+    class CategoriesController {
+        - CategoryService categoryService
+        + initialize(URL location, ResourceBundle resources)
+        - handleCreateCategory()
+        - handleDeleteCategory()
+        - loadCategories()
+    }
+    
+    class BudgetsController {
+        - BudgetService budgetService
+        - CategoryService categoryService
+        + initialize(URL location, ResourceBundle resources)
+        - handleCreateBudget()
+        - handleDeleteBudget()
+        - loadBudgets()
+    }
+    
+    class CreateAccountController {
+        - AccountService accountService
+        - TextField nameField
+        - ComboBox<String> typeComboBox
+        - TextField balanceField
+        - ComboBox<String> currencyComboBox
+        + initialize(URL location, ResourceBundle resources)
+        - handleCreate()
+        - handleCancel()
+    }
+    
+    class CreateTransactionController {
+        - TransactionService transactionService
+        - AccountService accountService
+        - CategoryService categoryService
+        - ComboBox<AccountDTO> accountComboBox
+        - ComboBox<CategoryDTO> categoryComboBox
+        - TextField amountField
+        + initialize(URL location, ResourceBundle resources)
+        - handleCreate()
+        + setTransactionType(String type)
+    }
+    
+    class SettingsController {
+        - UserService userService
+        - ServerClient serverClient
+        + initialize(URL location, ResourceBundle resources)
+        - handleUpdateProfile()
+        - handleChangePassword()
+        - handleExportData()
+        - handleBackup()
+        - handleRestore()
+    }
+}
+
+package "org.example.client.service" {
+    
+    class AuthService {
+        - ServerClient serverClient
+        + login(String username, String password) : boolean
+        + register(String username, String email, String password) : boolean
+        + logout() : boolean
+    }
+    
+    class AccountService {
+        - ServerClient serverClient
+        + createAccount(String name, String type, double balance, String currency) : boolean
+        + getAccounts() : List<AccountDTO>
+        + searchAccounts(String searchTerm, String sortBy, String sortOrder) : List<AccountDTO>
+        + deleteAccount(int accountId) : boolean
+        + updateBalance(int accountId, double newBalance) : boolean
+        + class AccountDTO
+    }
+    
+    class CategoryService {
+        - ServerClient serverClient
+        + createCategory(String name, String type, String description) : boolean
+        + getCategories() : List<CategoryDTO>
+        + getCategoriesByType(String type) : List<CategoryDTO>
+        + deleteCategory(int categoryId) : boolean
+        + class CategoryDTO
+    }
+    
+    class TransactionService {
+        - ServerClient serverClient
+        + createTransaction(int accountId, int categoryId, double amount, String type, String description, LocalDate date) : boolean
+        + getTransactions() : List<TransactionDTO>
+        + getTransactionsByAccount(int accountId) : List<TransactionDTO>
+        + deleteTransaction(int transactionId) : boolean
+        + class TransactionDTO
+    }
+    
+    class BudgetService {
+        - ServerClient serverClient
+        + createBudget(String name, String startDate, String endDate, double totalAmount, String currency, Integer categoryId) : boolean
+        + getBudgets() : List<BudgetDTO>
+        + deleteBudget(int budgetId) : boolean
+        + class BudgetDTO
+    }
+    
+    class AnalyticsService {
+        - ServerClient serverClient
+        + getExpensesByCategory(String startDate, String endDate) : Map<String, Double>
+        + getIncomeByCategory(String startDate, String endDate) : Map<String, Double>
+        + getMonthlyStatistics(int months) : Map<String, Map<String, Double>>
+    }
+    
+    class UserService {
+        - ServerClient serverClient
+        + getAllUsers() : List<UserDTO>
+        + createUser(String username, String email, String password, String role) : boolean
+        + updateUser(int userId, String username, String email, String password) : boolean
+        + deleteUser(int userId) : boolean
+        + class UserDTO
+    }
+}
+
+package "org.example.client.network" {
+    
+    class ServerClient {
+        - Socket socket
+        - PrintWriter out
+        - BufferedReader in
+        - String serverHost
+        - int serverPort
+        - boolean isConnected
+        + connect() : boolean
+        + sendRequest(String command, String... params) : String
+        + disconnect()
+        - ensureConnected() : boolean
+    }
+}
+
+package "org.example.client.model" {
+    
+    class UserSession {
+        {static} - UserSession instance
+        - int userId
+        - String username
+        - String email
+        - String role
+        {static} + getInstance() : UserSession
+        + login(int userId, String username, String email, String role)
+        + logout()
+        + isLoggedIn() : boolean
+        + isAdmin() : boolean
+        + getUserId() : int
+        + getUsername() : String
+    }
+}
+
+package "org.example.client.util" {
+    
+    class Protocol {
+        {static} + String LOGIN
+        {static} + String REGISTER
+        {static} + String CREATE_ACCOUNT
+        {static} + String GET_ACCOUNTS
+        {static} + String CREATE_TRANSACTION
+        {static} + String GET_TRANSACTIONS
+        {static} + String OK
+        {static} + String ERROR
+        {static} + String DELIMITER
+    }
+    
+    class ToastNotification {
+        {static} + showSuccess(Stage stage, String message)
+        {static} + showError(Stage stage, String message)
+        {static} + showInfo(Stage stage, String message)
+        {static} + showWarning(Stage stage, String message)
+    }
+}
+
+' Связи
+
+MainApp --> ServerClient
+MainApp --> AuthService
+MainApp --> AccountService
+MainApp --> CategoryService
+MainApp --> TransactionService
+MainApp --> BudgetService
+MainApp --> AnalyticsService
+MainApp --> UserService
+MainApp --> MainController
+
+MainController --> AccountsController
+MainController --> TransactionsController
+MainController --> CategoriesController
+MainController --> BudgetsController
+MainController --> AnalyticsController
+MainController --> SettingsController
+
+AuthController --> MainApp
+AuthController --> AuthService
+AuthController --> UserSession
+
+AccountsController --> AccountService
+AccountsController --> CreateAccountController
+
+TransactionsController --> TransactionService
+TransactionsController --> CategoryService
+TransactionsController --> AccountService
+TransactionsController --> CreateTransactionController
+
+CategoriesController --> CategoryService
+BudgetsController --> BudgetService
+SettingsController --> UserService
+SettingsController --> ServerClient
+
+CreateAccountController --> AccountService
+CreateTransactionController --> TransactionService
+CreateTransactionController --> AccountService
+CreateTransactionController --> CategoryService
+
+AuthService --> ServerClient
+AccountService --> ServerClient
+CategoryService --> ServerClient
+TransactionService --> ServerClient
+BudgetService --> ServerClient
+AnalyticsService --> ServerClient
+UserService --> ServerClient
+
+AuthService --> UserSession
+AccountService --> UserSession
+CategoryService --> UserSession
+TransactionService --> UserSession
+BudgetService --> UserSession
+AnalyticsService --> UserSession
+UserService --> UserSession
+
+AccountService --> AccountService.AccountDTO
+CategoryService --> CategoryService.CategoryDTO
+TransactionService --> TransactionService.TransactionDTO
+BudgetService --> BudgetService.BudgetDTO
+UserService --> UserService.UserDTO
+
+ServerClient --> Protocol
+
+AccountsController --> AccountService.AccountDTO
+TransactionsController --> TransactionService.TransactionDTO
+CategoriesController --> CategoryService.CategoryDTO
+BudgetsController --> BudgetService.BudgetDTO
+
+@enduml
+

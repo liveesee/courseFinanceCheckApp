@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="0.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.client.controller.UsersManagementController">
+   <children>
+      <VBox spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS" xmlns="http://javafx.com/javafx">
+         <padding>
+            <Insets top="15.0" bottom="10.0" left="10.0" right="10.0" />
+         </padding>
+         <VBox.margin>
+            <Insets top="15.0" />
+         </VBox.margin>
+         <children>
+            <Label fx:id="usersLabel" styleClass="section-header" text="Управление пользователями" />
+            <Separator />
+            <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+               <children>
+                  <HBox spacing="10.0" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <TextField fx:id="searchField" prefWidth="350.0" prefHeight="35.0" promptText="Введите имя пользователя или email" />
+                        <Button fx:id="searchButton" mnemonicParsing="false" onAction="#handleSearch" prefWidth="100.0" prefHeight="35.0" styleClass="secondary" text="Найти" />
+                     </children>
+                  </HBox>
+                  <HBox spacing="5.0" alignment="CENTER_LEFT" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="С:" />
+                        <DatePicker fx:id="startDatePicker" prefWidth="150.0" prefHeight="35.0" />
+                        <Label text="По:" />
+                        <DatePicker fx:id="endDatePicker" prefWidth="150.0" prefHeight="35.0" />
+                        <Button fx:id="filterByDateButton" mnemonicParsing="false" onAction="#handleFilterByDate" prefWidth="220.0" prefHeight="35.0" styleClass="secondary" text="Фильтровать по дате" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <TableView fx:id="usersTable" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID" />
+                  <TableColumn fx:id="usernameColumn" prefWidth="200.0" text="Имя пользователя" />
+                  <TableColumn fx:id="emailColumn" prefWidth="300.0" text="Email" />
+                  <TableColumn fx:id="roleColumn" prefWidth="150.0" text="Роль" />
+                  <TableColumn fx:id="createdAtColumn" prefWidth="200.0" text="Дата регистрации" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Button fx:id="createButton" mnemonicParsing="false" onAction="#handleCreateUser" prefWidth="120.0" styleClass="create" text="Создать" />
+            <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEditUser" prefWidth="120.0" styleClass="secondary" text="Редактировать" />
+            <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#handleDeleteUser" prefWidth="120.0" styleClass="delete" text="Удалить" />
+            <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#handleRefresh" prefWidth="120.0" styleClass="secondary" text="Обновить" />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</VBox>
+

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" styleClass="form-panel" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.client.controller.CreateTransactionController">
+   <children>
+      <Label styleClass="header" text="Создать новую транзакцию" />
+      <Separator />
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Счет:" />
+            <ComboBox fx:id="accountComboBox" prefWidth="200.0" />
+         </children>
+      </HBox>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Категория:" />
+            <ComboBox fx:id="categoryComboBox" prefWidth="200.0" />
+         </children>
+      </HBox>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Сумма:" />
+            <TextField fx:id="amountField" prefWidth="110.0" />
+            <TextField fx:id="currencyField" prefWidth="80.0" editable="false" />
+         </children>
+      </HBox>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Дата:" />
+            <DatePicker fx:id="datePicker" prefWidth="200.0" />
+         </children>
+      </HBox>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label prefWidth="120.0" text="Описание:" />
+            <TextArea fx:id="descriptionArea" prefHeight="80.0" prefWidth="200.0" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Button fx:id="createButton" mnemonicParsing="false" onAction="#handleCreate" prefWidth="100.0" styleClass="create" text="Создать" />
+            <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleCancel" prefWidth="100.0" styleClass="secondary" text="Отмена" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+</VBox>
+

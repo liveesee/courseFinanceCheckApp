@@ -1,0 +1,1362 @@
+/* ========== Apple Design System ========== */
+/* Цветовая палитра: белый-серый-темный синий */
+
+.root {
+    -fx-background-color: #f5f5f7;
+    -fx-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 16px;
+}
+
+/* ========== Панели и контейнеры ========== */
+.anchor-pane {
+    -fx-background-color: #ffffff;
+}
+
+.border-pane {
+    -fx-background-color: #f5f5f7;
+}
+
+.vbox {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0px;
+}
+
+.vbox.card {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-focus-traversable: false;
+    -fx-effect: null;
+}
+
+.vbox.form-panel {
+    -fx-padding: 24px;
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+}
+
+.hbox {
+    -fx-background-color: transparent;
+}
+
+.split-pane {
+    -fx-background-color: #f5f5f7;
+}
+
+.split-pane .split-pane-divider {
+    -fx-background-color: #e5e5ea;
+    -fx-pref-width: 1px;
+}
+
+.split-pane .split-pane-divider:hover {
+    -fx-background-color: #e5e5ea;
+}
+
+/* ========== Таблицы ========== */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+}
+
+.table-view .virtual-flow .clipped-container .sheet .table-row-cell {
+    -fx-max-width: 100%;
+}
+
+.table-view .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-min-height: 0;
+    visibility: hidden;
+}
+
+.table-view .scroll-bar:horizontal .track {
+    -fx-opacity: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    visibility: hidden;
+}
+
+.table-view .scroll-bar:horizontal .thumb {
+    -fx-opacity: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    visibility: hidden;
+}
+
+.table-view .scroll-bar:horizontal .increment-button,
+.table-view .scroll-bar:horizontal .decrement-button {
+    -fx-opacity: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    visibility: hidden;
+}
+
+.table-view .scroll-bar:horizontal .increment-arrow,
+.table-view .scroll-bar:horizontal .decrement-arrow {
+    -fx-opacity: 0;
+    visibility: hidden;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #00264d;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: #00264d;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 500;
+    -fx-font-size: 16px;
+    -fx-padding: 12px 16px;
+    -fx-border-color: #ffffff;
+    -fx-border-width: 0 1 0 0;
+}
+
+.table-view .column-header:last-child {
+    -fx-border-width: 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 500;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+    -fx-padding: 0px;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #ffffff;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #1e4d7a;
+    -fx-text-background-color: #ffffff;
+}
+
+.table-view .table-row-cell:selected:hover {
+    -fx-background-color: #2d5c8a;
+    -fx-text-background-color: #ffffff;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #e5e5ea;
+}
+
+.table-view .table-row-cell:hover .table-cell {
+    -fx-text-fill: #00264d;
+}
+
+.table-view .table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 12px 16px;
+    -fx-text-fill: #00264d;
+    -fx-font-size: 16px;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 400;
+}
+
+/* ========== Кнопки ========== */
+.button {
+    -fx-background-color: #00264d;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 400;
+    -fx-font-size: 16px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.button:hover {
+    -fx-background-color: #003d7a;
+    -fx-text-fill: #ffffff;
+}
+
+.button:pressed {
+    -fx-background-color: #003d7a;
+    -fx-text-fill: #ffffff;
+}
+
+.button:focused {
+    -fx-border-color: transparent;
+}
+
+/* Вторичные кнопки */
+.button.secondary {
+    -fx-background-color: #8e8e93;
+    -fx-text-fill: #ffffff;
+}
+
+.button.secondary:hover {
+    -fx-background-color: #636366;
+    -fx-text-fill: #ffffff;
+}
+
+/* Кнопки действий */
+.button.create {
+    -fx-background-color: #00264d;
+    -fx-text-fill: #ffffff;
+}
+
+.button.create:hover {
+    -fx-background-color: #003d7a;
+    -fx-text-fill: #ffffff;
+}
+
+.button.delete {
+    -fx-background-color: #8e8e93;
+    -fx-text-fill: #ffffff;
+}
+
+.button.delete:hover {
+    -fx-background-color: #636366;
+    -fx-text-fill: #ffffff;
+}
+
+/* Кнопка выхода */
+.button.danger {
+    -fx-background-color: #f44336;
+    -fx-text-fill: #ffffff;
+}
+
+.button.danger:hover {
+    -fx-background-color: #d32f2f;
+    -fx-text-fill: #ffffff;
+}
+
+/* ========== Поля ввода ========== */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #8e8e93;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 2px 12px;
+    -fx-font-size: 16px;
+}
+
+.text-field:focused {
+    -fx-border-color: #00264d;
+    -fx-border-width: 2px;
+    -fx-background-color: #ffffff;
+}
+
+.text-field:hover {
+    -fx-border-color: #636366;
+    -fx-border-width: 1.5px;
+}
+
+.text-field:disabled {
+    -fx-background-color: #f5f5f7;
+    -fx-border-color: #8e8e93;
+    -fx-border-width: 1.5px;
+    -fx-opacity: 1.0;
+}
+
+.password-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #8e8e93;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 2px 12px;
+    -fx-font-size: 16px;
+}
+
+.password-field:focused {
+    -fx-border-color: #00264d;
+    -fx-border-width: 2px;
+    -fx-background-color: #ffffff;
+}
+
+.password-field:hover {
+    -fx-border-color: #636366;
+    -fx-border-width: 1.5px;
+}
+
+.password-field:disabled {
+    -fx-background-color: #f5f5f7;
+    -fx-border-color: #8e8e93;
+    -fx-border-width: 1.5px;
+    -fx-opacity: 1.0;
+}
+
+/* Поля ввода для авторизации и регистрации */
+.text-field.auth-field,
+.password-field.auth-field {
+    -fx-padding: 8px 12px;
+}
+
+/* Поле поиска */
+.text-field.search-field {
+    -fx-padding: 8px 12px;
+}
+
+/* ========== ComboBox ========== */
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d1d6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 2px 12px;
+}
+
+.combo-box:hover {
+    -fx-border-color: #d1d1d6;
+}
+
+.combo-box:focused {
+    -fx-border-color: #00264d;
+    -fx-border-width: 1px;
+}
+
+.combo-box-base {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: #d1d1d6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.combo-box-base:focused {
+    -fx-border-color: #00264d;
+    -fx-border-width: 1px;
+    -fx-background-color: #ffffff !important;
+}
+
+.combo-box-base * {
+    -fx-background-color: #ffffff !important;
+}
+
+.combo-box-base .text,
+.combo-box-base .text-field .text,
+.combo-box-base .text-input .text {
+    -fx-fill: #00264d !important;
+}
+
+.combo-box-base .arrow-button {
+    -fx-background-color: #ffffff !important;
+}
+
+.combo-box-base .arrow-button * {
+    -fx-background-color: #ffffff !important;
+}
+
+.combo-box-base .arrow-button .arrow {
+    -fx-background-color: #00264d !important;
+}
+
+.combo-box-base .arrow-button .arrow {
+    -fx-background-color: #00264d !important;
+    -fx-shape: "M 0 0 L 5 5 L 10 0 Z";
+    -fx-padding: 3px;
+    -fx-scale-shape: false;
+}
+
+.combo-box-base .arrow-button {
+    -fx-background-color: #ffffff !important;
+    -fx-background-radius: 0 8px 8px 0;
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0 !important;
+    -fx-padding: 5px !important;
+    -fx-background-insets: 0 !important;
+}
+
+.combo-box-base .arrow-button:hover {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: transparent !important;
+}
+
+.combo-box-base .arrow-button:pressed {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: transparent !important;
+}
+
+.combo-box-base .arrow-button:focused {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: transparent !important;
+}
+
+.combo-box-base .arrow-button:focused:hover {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: transparent !important;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: transparent !important;
+    -fx-background-radius: 0 8px 8px 0;
+    -fx-border-width: 0 !important;
+}
+
+.combo-box .arrow-button:hover {
+    -fx-background-color: #ffffff !important;
+}
+
+.combo-box .arrow-button:pressed {
+    -fx-background-color: #ffffff !important;
+}
+
+.combo-box .arrow-button:focused {
+    -fx-background-color: #ffffff !important;
+}
+
+.combo-box .arrow-button .arrow {
+    -fx-background-color: #00264d !important;
+    -fx-shape: "M 0 0 L 5 5 L 10 0 Z";
+    -fx-padding: 3px;
+    -fx-scale-shape: false;
+}
+
+.combo-box-base .arrow-button .arrow {
+    -fx-background-color: #00264d !important;
+    -fx-shape: "M 0 0 L 5 5 L 10 0 Z";
+    -fx-padding: 3px;
+    -fx-scale-shape: false;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #00264d;
+}
+
+.combo-box .text-input {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #00264d;
+}
+
+.combo-box .text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+    -fx-text-fill: #00264d !important;
+}
+
+.combo-box .text-input .text {
+    -fx-fill: #00264d;
+}
+
+.combo-box .text-field .text {
+    -fx-fill: #00264d;
+}
+
+.combo-box-base .text-input {
+    -fx-text-fill: #00264d;
+}
+
+.combo-box-base .text-field {
+    -fx-text-fill: #00264d;
+}
+
+.combo-box-base .text-input .text {
+    -fx-fill: #00264d;
+}
+
+.combo-box-base .text-field .text {
+    -fx-fill: #00264d;
+}
+
+.combo-box .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #00264d;
+    -fx-padding: 4px 12px;
+    -fx-font-size: 16px;
+}
+
+.combo-box .list-cell:hover {
+    -fx-background-color: #e5e5ea;
+    -fx-text-fill: #00264d;
+}
+
+.combo-box .list-cell:selected {
+    -fx-background-color: #00264d;
+    -fx-text-fill: #ffffff;
+}
+
+/* ========== Метки ========== */
+.label {
+    -fx-text-fill: #00264d;
+    -fx-font-size: 16px;
+}
+
+.label.title {
+    -fx-font-size: 26px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #00264d;
+}
+
+.label.header {
+    -fx-font-size: 24px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #00264d;
+}
+
+/* ========== Вкладки ========== */
+.tab-pane {
+    -fx-background-color: #ffffff;
+    -fx-tab-min-width: 120px;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: #f5f5f7;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #f5f5f7;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #e5e5ea;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 10px 20px;
+    -fx-border-color: transparent;
+    -fx-text-fill: #8e8e93;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #d1d1d6;
+    -fx-text-fill: #00264d;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #00264d;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 500;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 0 0 8px 8px;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: inherit;
+}
+
+/* ========== Меню ========== */
+.menu-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e5ea;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.menu {
+    -fx-text-fill: #00264d;
+}
+
+.menu:hover {
+    -fx-background-color: #e5e5ea;
+}
+
+.menu-item {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #00264d;
+}
+
+.menu-item:hover {
+    -fx-background-color: #e5e5ea;
+}
+
+/* ========== Разделители ========== */
+.separator {
+    -fx-background-color: #e5e5ea;
+}
+
+/* ========== Alert и диалоги ========== */
+.dialog-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #00264d;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 500;
+}
+
+.dialog-pane .content.label {
+    -fx-text-fill: #00264d;
+}
+
+/* ========== Гиперссылки ========== */
+.hyperlink {
+    -fx-text-fill: #00264d;
+    -fx-font-size: 16px;
+    -fx-underline: true;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #003d7a;
+}
+
+.hyperlink:pressed {
+    -fx-text-fill: #001f3d;
+}
+
+.hyperlink:focused {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+/* ========== DatePicker ========== */
+.date-picker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d1d6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 2px 12px;
+    -fx-font-size: 16px;
+}
+
+.date-picker:hover {
+    -fx-border-color: #d1d1d6;
+}
+
+.date-picker:focused {
+    -fx-border-color: #00264d;
+    -fx-border-width: 1px;
+    -fx-background-color: #ffffff;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 0 8px 8px 0;
+    -fx-border-color: transparent;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: #f5f5f7;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: #00264d;
+    -fx-shape: "M 0 0 L 5 5 L 10 0 Z";
+    -fx-padding: 3px;
+    -fx-scale-shape: false;
+}
+
+/* Календарь DatePicker - Popup */
+.date-picker-popup {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e5ea;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+}
+
+/* Панель месяца и года */
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #00264d;
+    -fx-padding: 12px;
+}
+
+.date-picker-popup > .month-year-pane > .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: 500;
+}
+
+/* Навигационные кнопки месяца - стрелки влево/вправо */
+.date-picker-popup > .month-year-pane > .left-arrow-button,
+.date-picker-popup > .month-year-pane > .right-arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 8px;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup > .month-year-pane > .left-arrow-button:hover,
+.date-picker-popup > .month-year-pane > .right-arrow-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+}
+
+.date-picker-popup > .month-year-pane > .left-arrow-button > .left-arrow,
+.date-picker-popup > .month-year-pane > .right-arrow-button > .right-arrow {
+    -fx-background-color: #ffffff;
+    -fx-shape: "M 0 0 L 8 4 L 0 8 Z";
+    -fx-scale-shape: false;
+    -fx-padding: 2px;
+}
+
+.date-picker-popup > .month-year-pane > .right-arrow-button > .right-arrow {
+    -fx-shape: "M 8 0 L 0 4 L 8 8 Z";
+}
+
+/* Кнопки навигации года - стрелки вверх/вниз */
+.date-picker-popup > .month-year-pane > .spinner-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 8px;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup > .month-year-pane > .spinner-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+}
+
+.date-picker-popup > .month-year-pane > .spinner-button > .arrow {
+    -fx-background-color: #ffffff;
+    -fx-shape: "M 0 4 L 4 0 L 8 4 Z";
+    -fx-scale-shape: false;
+    -fx-padding: 2px;
+}
+
+.date-picker-popup > .month-year-pane > .spinner-button > .arrow:down {
+    -fx-shape: "M 0 0 L 4 4 L 8 0 Z";
+}
+
+/* Заголовки дней недели */
+.date-picker-popup > .calendar-grid > .day-name-cell {
+    -fx-background-color: #f5f5f7;
+    -fx-text-fill: #00264d;
+    -fx-font-weight: 500;
+    -fx-font-size: 14px;
+    -fx-padding: 8px;
+}
+
+/* Ячейки дат в календаре */
+.date-picker-popup > .calendar-grid > .day-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #00264d;
+    -fx-font-size: 14px;
+    -fx-border-color: transparent;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px;
+}
+
+.date-picker-popup > .calendar-grid > .day-cell:hover {
+    -fx-background-color: #e5f3ff;
+}
+
+.date-picker-popup > .calendar-grid > .day-cell:selected {
+    -fx-background-color: #00264d;
+    -fx-text-fill: #ffffff;
+}
+
+.date-picker-popup > .calendar-grid > .day-cell:selected:hover {
+    -fx-background-color: #003d7a;
+}
+
+/* Даты других месяцев (предыдущий/следующий месяц) */
+.date-picker-popup > .calendar-grid > .day-cell.other-month {
+    -fx-text-fill: #8e8e93;
+    -fx-opacity: 0.6;
+}
+
+.date-picker-popup > .calendar-grid > .day-cell.other-month:hover {
+    -fx-background-color: #f5f5f7;
+    -fx-opacity: 0.8;
+}
+
+/* ========== Скроллбары ========== */
+.scroll-bar {
+    -fx-background-color: #f5f5f7;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #c7c7cc;
+    -fx-background-radius: 3px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #aeaeb2;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #f5f5f7;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: #8e8e93;
+}
+
+/* ========== DatePicker ========== */
+.date-picker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d1d6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.date-picker:hover {
+    -fx-border-color: #d1d1d6;
+}
+
+.date-picker:focused {
+    -fx-border-color: #00264d;
+    -fx-border-width: 1px;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #00264d;
+    -fx-background-radius: 0 8px 8px 0;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: #003d7a;
+}
+
+.date-picker .text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+}
+
+/* Выравнивание высоты DatePicker с кнопками */
+.date-picker {
+    -fx-pref-height: 35px;
+}
+
+.date-picker .text-field {
+    -fx-pref-height: 35px;
+}
+
+/* ========== TextArea ========== */
+.text-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d1d6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 16px;
+}
+
+.text-area:focused {
+    -fx-border-color: #00264d;
+    -fx-border-width: 1px;
+}
+
+.text-area:hover {
+    -fx-border-color: #d1d1d6;
+}
+
+.text-area .content {
+    -fx-background-color: #ffffff;
+}
+
+/* ========== Единая высота полей в формах создания ========== */
+.form-panel .text-field,
+.form-panel .combo-box,
+.form-panel .date-picker {
+    -fx-pref-height: 36px;
+    -fx-min-height: 36px;
+    -fx-max-height: 36px;
+}
+
+.form-panel .combo-box-base {
+    -fx-pref-height: 36px;
+    -fx-min-height: 36px;
+    -fx-max-height: 36px;
+}
+
+/* ========== Spinner ========== */
+.spinner {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d1d6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.spinner .text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #f5f5f7;
+}
+
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+    -fx-background-color: #e5e5ea;
+}
+
+/* ========== Чарты ========== */
+.chart {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+}
+
+.chart-title {
+    -fx-text-fill: #00264d;
+    -fx-font-weight: 500;
+    -fx-font-size: 24px;
+}
+
+.chart-legend {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.chart-pie-label {
+    -fx-font-size: 16px;
+    -fx-fill: #00264d;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #c7c7cc;
+}
+
+.chart-plot-background {
+    -fx-background-color: #ffffff;
+}
+
+.axis {
+    -fx-tick-label-fill: #8e8e93;
+    -fx-font-size: 16px;
+}
+
+.axis-label {
+    -fx-text-fill: #00264d;
+    -fx-font-weight: 500;
+}
+
+/* ========== Специальные стили ========== */
+/* ========== Карточки ========== */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-padding: 10px;
+    -fx-focus-traversable: false;
+    -fx-effect: null;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+.card:hover {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null !important;
+    -fx-background-insets: 0 !important;
+    -fx-border-insets: 0 !important;
+}
+
+.card:pressed {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null !important;
+    -fx-background-insets: 0 !important;
+    -fx-border-insets: 0 !important;
+}
+
+.card:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null !important;
+    -fx-background-insets: 0 !important;
+    -fx-border-insets: 0 !important;
+}
+
+.card:focused:hover {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null !important;
+    -fx-background-insets: 0 !important;
+    -fx-border-insets: 0 !important;
+}
+
+/* Убираем обводку у VBox с классом card */
+.card.vbox {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-focus-traversable: false;
+}
+
+.card.vbox:hover {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+}
+
+.card.vbox:pressed {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+}
+
+.card.vbox:focused {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+}
+
+/* Убираем обводку у всех элементов внутри card */
+.card * {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+}
+
+/* Убираем обводку у VBox в GridPane */
+GridPane .card {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-focus-traversable: false;
+    -fx-effect: null;
+}
+
+GridPane .card:hover {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null;
+}
+
+GridPane .card:pressed {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null;
+}
+
+GridPane .card:focused {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null;
+}
+
+/* Убираем обводку у GridPane */
+GridPane {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null !important;
+}
+
+/* Убираем обводку у ScrollPane */
+ScrollPane {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-background-color: transparent !important;
+}
+
+ScrollPane .viewport {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-background-color: transparent !important;
+}
+
+ScrollPane .content {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+}
+
+/* Убираем обводку у VBox в целом */
+VBox.card {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-focus-traversable: false;
+    -fx-effect: null;
+}
+
+VBox.card:hover {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null;
+}
+
+VBox.card:pressed {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null;
+}
+
+VBox.card:focused {
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0px !important;
+    -fx-effect: null;
+}
+
+/* Панель поиска */
+.search-panel {
+    -fx-background-color: #f5f5f7;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 16px;
+}
+
+/* Форма создания */
+.form-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 24px;
+}
+
+/* ========== Дополнительные стили ========== */
+.split-pane-divider {
+    -fx-background-color: #e5e5ea;
+}
+
+.split-pane-divider:hover {
+    -fx-background-color: #e5e5ea;
+}
+
+/* Стили для панелей с карточками */
+.card-container {
+    -fx-background-color: #f5f5f7;
+    -fx-padding: 16px;
+}
+
+/* Стили для полей ввода внутри карточек (настройки) */
+.card .text-field,
+.card .password-field {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: #8e8e93 !important;
+    -fx-border-width: 1.5px !important;
+    -fx-border-radius: 8px !important;
+    -fx-background-radius: 8px !important;
+    -fx-padding: 2px 12px !important;
+    -fx-font-size: 16px !important;
+}
+
+.card .text-field:focused,
+.card .password-field:focused {
+    -fx-border-color: #00264d !important;
+    -fx-border-width: 2px !important;
+    -fx-background-color: #ffffff !important;
+}
+
+.card .text-field:hover,
+.card .password-field:hover {
+    -fx-border-color: #636366 !important;
+    -fx-border-width: 1.5px !important;
+}
+
+.card .text-field:disabled,
+.card .password-field:disabled {
+    -fx-background-color: #f5f5f7 !important;
+    -fx-border-color: #8e8e93 !important;
+    -fx-border-width: 1.5px !important;
+    -fx-opacity: 1.0 !important;
+}
+
+/* Стили для нередактируемых полей (editable="false") */
+.card .text-field[editable="false"],
+.card .password-field[editable="false"] {
+    -fx-background-color: #f5f5f7 !important;
+    -fx-border-color: #8e8e93 !important;
+    -fx-border-width: 1.5px !important;
+    -fx-opacity: 1.0 !important;
+    -fx-prompt-text-fill: #8e8e93 !important;
+}
+
+/* Стили для отображения подсказки в нередактируемых полях */
+.card .text-field[editable="false"]:empty,
+.card .password-field[editable="false"]:empty {
+    -fx-prompt-text-fill: #8e8e93 !important;
+}
+
+/* Стили для заголовков секций */
+.section-header {
+    -fx-font-size: 26px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #00264d;
+    -fx-padding: 12px 0;
+}
+
+/* ========== Toast-уведомления ========== */
+.toast-notification {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0, 0, 2);
+    -fx-padding: 15px 20px;
+}
+
+.toast-success {
+    -fx-background-color: #4caf50;
+}
+
+.toast-error {
+    -fx-background-color: #f44336;
+}
+
+.toast-warning {
+    -fx-background-color: #ff9800;
+}
+
+.toast-info {
+    -fx-background-color: #2196f3;
+}
+
+.toast-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+/* Стили для информационных блоков */
+.info-box {
+    -fx-background-color: #f0f0f0;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 16px;
+}
+
+.info-box .label {
+    -fx-text-fill: #00264d;
+}
+
+/* Стили для предупреждений */
+.warning-box {
+    -fx-background-color: #fff4e5;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 16px;
+}
+
+/* Стили для ошибок */
+.error-box {
+    -fx-background-color: #ffe5e5;
+    -fx-background-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 16px;
+}
+
+/* ========== Боковое меню ========== */
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e5ea;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.sidebar-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #00264d;
+}
+
+.sidebar-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #00264d;
+    -fx-font-size: 16px;
+    -fx-font-weight: 400;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #e5e5ea;
+    -fx-text-fill: #00264d;
+}
+
+.sidebar-button.active {
+    -fx-background-color: #00264d;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 500;
+}
+
+.sidebar-button.active:hover {
+    -fx-background-color: #003d7a;
+    -fx-text-fill: #ffffff;
+}
+
+/* ========== Выделение счетов ========== */
+.account-row {
+    -fx-background-color: transparent;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.account-row:hover {
+    -fx-background-color: #e5e5ea;
+}
+
+.account-row-selected {
+    -fx-background-color: #00264d !important;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.account-row-selected .label {
+    -fx-text-fill: #ffffff !important;
+}
+
+/* ========== Табы (ярлыки) ========== */
+.tab-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #00264d;
+    -fx-font-size: 16px;
+    -fx-font-weight: 400;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.tab-button:hover {
+    -fx-background-color: #e5e5ea;
+    -fx-text-fill: #00264d;
+}
+
+.tab-button.active {
+    -fx-background-color: #00264d;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 500;
+    -fx-border-color: transparent;
+}
+
+.tab-button.active:hover {
+    -fx-background-color: #003d7a;
+    -fx-text-fill: #ffffff;
+}
+
+/* ========== Столбчатая диаграмма ========== */
+.chart-bar {
+    -fx-bar-width: 60px;
+}
+
+.chart-plot-background {
+    -fx-background-color: #ffffff;
+}
+
+.chart-legend {
+    -fx-background-color: #ffffff;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #00264d;
+    -fx-font-size: 14px;
+}
+
+/* Настраиваем ширину столбцов через gap */
+.bar-chart {
+    -fx-bar-gap: 0;
+    -fx-category-gap: 15;
+}

@@ -1,0 +1,153 @@
+@startuml
+!theme plain
+
+skinparam component {
+    BackgroundColor lightblue
+    BorderColor black
+}
+
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor black
+}
+
+skinparam database {
+    BackgroundColor lightgreen
+    BorderColor darkgreen
+}
+
+skinparam artifact {
+    BackgroundColor #F5F5F5
+    BorderColor #757575
+}
+
+' Узлы развертывания (используем package для группировки)
+package "Клиентский узел\nOS: Windows/Linux/macOS" as clientNode {
+    artifact "client-1.0-SNAPSHOT.jar" as clientJar
+    
+    component [MainApp] as MainApp
+    component [JavaFX Controllers] as Controllers
+    component [Client Services] as ClientServices
+    component [ServerClient] as ServerClient
+    component [UserSession] as UserSession
+    
+    database "JavaFX Runtime\n21.0.4" as JavaFXRuntime
+    database "JRE 21" as ClientJRE
+}
+
+package "Серверный узел\nOS: Linux/Windows Server" as serverNode {
+    artifact "server-1.0-SNAPSHOT.jar" as serverJar
+    
+    component [Server] as Server
+    component [ClientHandler] as ClientHandler
+    component [RequestHandler] as RequestHandler
+    component [DatabaseManager] as DatabaseManager
+    component [DAO Layer] as DAOLayer
+    component [Service Layer] as ServiceLayer
+    component [Protocol] as Protocol
+    
+    database "JRE 21" as ServerJRE
+    database "MySQL Connector/J\n8.2.0" as MySQLConnector
+}
+
+package "Узел базы данных\nOS: Linux Server" as dbNode {
+    database "MySQL Server\n8.0+" as MySQLDB
+    
+    component [Users Table] as UsersTable
+    component [Accounts Table] as AccountsTable
+    component [Categories Table] as CategoriesTable
+    component [Transactions Table] as TransactionsTable
+    component [Budgets Table] as BudgetsTable
+    
+    database "MySQL Runtime" as MySQLRuntime
+}
+
+' Связи между компонентами внутри узлов
+MainApp --> Controllers
+Controllers --> ClientServices
+ClientServices --> ServerClient
+MainApp --> JavaFXRuntime
+
+Server --> ClientHandler
+ClientHandler --> RequestHandler
+RequestHandler --> DAOLayer
+RequestHandler --> ServiceLayer
+DAOLayer --> DatabaseManager
+ServiceLayer --> DAOLayer
+RequestHandler --> Protocol
+DatabaseManager --> MySQLConnector
+
+MySQLDB --> UsersTable
+MySQLDB --> AccountsTable
+MySQLDB --> CategoriesTable
+MySQLDB --> TransactionsTable
+MySQLDB --> BudgetsTable
+
+' Манифестация компонентов в артефактах
+clientJar ..> MainApp : <<manifest>>
+clientJar ..> Controllers : <<manifest>>
+clientJar ..> ClientServices : <<manifest>>
+clientJar ..> ServerClient : <<manifest>>
+
+serverJar ..> Server : <<manifest>>
+serverJar ..> ClientHandler : <<manifest>>
+serverJar ..> RequestHandler : <<manifest>>
+serverJar ..> DatabaseManager : <<manifest>>
+serverJar ..> DAOLayer : <<manifest>>
+serverJar ..> ServiceLayer : <<manifest>>
+
+' Выполнение артефактов
+ClientJRE ..> clientJar : <<executes>>
+JavaFXRuntime ..> clientJar : <<executes>>
+ServerJRE ..> serverJar : <<executes>>
+MySQLRuntime ..> MySQLDB : <<executes>>
+
+' Соединения между узлами
+ServerClient ..> ClientHandler : TCP Socket\n(порт 8888)
+DatabaseManager ..> MySQLDB : JDBC\n(jdbc:mysql)
+
+' Заметки
+note right of clientNode
+  **Исполняющая среда:**
+  - JRE 21
+  - JavaFX Runtime 21.0.4
+  
+  **Зависимости:**
+  - Apache POI 5.2.5
+  - Gson 2.10.1
+  - SLF4J 1.7.36
+end note
+
+note right of serverNode
+  **Исполняющая среда:**
+  - JRE 21
+  - MySQL Connector/J 8.2.0
+  
+  **Зависимости:**
+  - Apache POI 5.2.5
+  - Gson 2.10.1
+  - SLF4J 1.7.36
+end note
+
+note right of dbNode
+  **Исполняющая среда:**
+  - MySQL Server 8.0+
+  
+  **Хранение данных:**
+  - 5 связанных таблиц
+  - Индексы для оптимизации
+end note
+
+note bottom of ClientHandler
+  Обрабатывает множественные
+  клиентские соединения
+  через ThreadPool
+end note
+
+note bottom of DatabaseManager
+  Управляет подключением
+  к базе данных MySQL
+  и созданием таблиц
+end note
+
+@enduml

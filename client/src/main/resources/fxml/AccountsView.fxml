@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.client.controller.AccountsController">
+   <children>
+      <HBox spacing="10.0" styleClass="search-panel" xmlns="http://javafx.com/javafx">
+         <children>
+            <TextField fx:id="searchField" prefWidth="200.0" promptText="Поиск счетов..." styleClass="search-field" />
+            <Button fx:id="searchButton" mnemonicParsing="false" onAction="#handleSearch" text="Поиск" styleClass="secondary" />
+            <Button fx:id="refreshButton" mnemonicParsing="false" onAction="#handleRefresh" text="Обновить" styleClass="secondary" />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </HBox>
+      <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" xmlns="http://javafx.com/javafx">
+         <content>
+            <GridPane hgap="20.0" vgap="15.0" xmlns="http://javafx.com/javafx">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="200.0" prefWidth="200.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="200.0" prefWidth="200.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="200.0" prefHeight="200.0" vgrow="ALWAYS" />
+                  <RowConstraints minHeight="200.0" prefHeight="200.0" vgrow="ALWAYS" />
+               </rowConstraints>
+               <children>
+                  <VBox spacing="10.0" styleClass="card" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <HBox xmlns="http://javafx.com/javafx">
+                           <children>
+                              <Label fx:id="cashHeaderLabel" styleClass="section-header" text="CASH" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="cashTotalLabel" styleClass="section-header" text="" />
+                           </children>
+                        </HBox>
+                        <Separator />
+                        <VBox fx:id="cashAccountsBox" spacing="0.0" xmlns="http://javafx.com/javafx" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox spacing="10.0" styleClass="card" GridPane.columnIndex="1" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <HBox xmlns="http://javafx.com/javafx">
+                           <children>
+                              <Label fx:id="creditHeaderLabel" styleClass="section-header" text="CREDIT" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="creditTotalLabel" styleClass="section-header" text="" />
+                           </children>
+                        </HBox>
+                        <Separator />
+                        <VBox fx:id="creditAccountsBox" spacing="0.0" xmlns="http://javafx.com/javafx" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox spacing="10.0" styleClass="card" GridPane.rowIndex="1" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <HBox xmlns="http://javafx.com/javafx">
+                           <children>
+                              <Label fx:id="savingsHeaderLabel" styleClass="section-header" text="SAVINGS" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="savingsTotalLabel" styleClass="section-header" text="" />
+                           </children>
+                        </HBox>
+                        <Separator />
+                        <VBox fx:id="savingsAccountsBox" spacing="0.0" xmlns="http://javafx.com/javafx" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox spacing="10.0" styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="1" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <HBox xmlns="http://javafx.com/javafx">
+                           <children>
+                              <Label fx:id="investmentHeaderLabel" styleClass="section-header" text="INVESTMENT" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="investmentTotalLabel" styleClass="section-header" text="" />
+                           </children>
+                        </HBox>
+                        <Separator />
+                        <VBox fx:id="investmentAccountsBox" spacing="0.0" xmlns="http://javafx.com/javafx" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </GridPane>
+         </content>
+      </ScrollPane>
+      <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Button fx:id="createButton" mnemonicParsing="false" onAction="#handleCreateAccount" prefWidth="150.0" styleClass="create" text="Создать" />
+            <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#handleDeleteAccount" prefWidth="150.0" styleClass="delete" text="Удалить" />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </HBox>
+   </children>
+</VBox>
+

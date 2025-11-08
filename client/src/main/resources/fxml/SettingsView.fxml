@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.client.controller.SettingsController">
+   <content>
+      <VBox spacing="20.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label fx:id="titleLabel" text="Настройки приложения" styleClass="title" />
+            <Separator />
+            
+            <!-- Информация о пользователе -->
+            <VBox spacing="5.0" styleClass="card" xmlns="http://javafx.com/javafx">
+               <children>
+                  <Label text="Информация о пользователе" styleClass="section-header" />
+                  <Separator />
+                  <Label fx:id="userInfoLabel" text="Загрузка информации о пользователе..." />
+               </children>
+               <padding>
+                  <Insets bottom="32.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Раздел администратора -->
+            <VBox fx:id="adminSection" spacing="5.0" styleClass="card" visible="false" managed="false" xmlns="http://javafx.com/javafx">
+               <children>
+                  <Label text="Раздел администратора" styleClass="section-header" />
+                  <Separator />
+                  <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Дополнительные функции для администратора:" />
+                        <Button fx:id="backupButton" mnemonicParsing="false" onAction="#handleBackup" prefWidth="280.0" text="Резервное копирование" />
+                        <Button fx:id="restoreButton" mnemonicParsing="false" onAction="#handleRestore" prefWidth="280.0" text="Восстановление данных" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="32.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Главная валюта (скрыто для админа) -->
+            <VBox fx:id="currencySection" spacing="5.0" styleClass="card" visible="false" managed="false" xmlns="http://javafx.com/javafx">
+               <children>
+                  <Label text="Главная валюта" styleClass="section-header" />
+                  <Separator />
+                  <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Выберите главную валюту для отображения сумм по категориям:" />
+                        <ComboBox fx:id="defaultCurrencyComboBox" prefWidth="280.0" />
+                        <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                           <children>
+                              <Button fx:id="editCurrencyButton" mnemonicParsing="false" onAction="#handleEditCurrency" prefWidth="120.0" text="Изменить" />
+                              <Button fx:id="saveCurrencyButton" mnemonicParsing="false" onAction="#handleSaveCurrency" prefWidth="120.0" text="Сохранить" visible="false" managed="false" />
+                              <Button fx:id="cancelCurrencyButton" mnemonicParsing="false" onAction="#handleCancelCurrency" prefWidth="120.0" text="Отмена" visible="false" managed="false" styleClass="secondary" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="32.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Экспорт данных (скрыто для админа) -->
+            <VBox fx:id="exportDataSection" spacing="5.0" styleClass="card" xmlns="http://javafx.com/javafx">
+               <children>
+                  <Label text="Экспорт данных" styleClass="section-header" />
+                  <Separator />
+                  <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Экспортируйте все ваши данные в Excel файл для резервного копирования." />
+                        <Button fx:id="exportDataButton" mnemonicParsing="false" onAction="#handleExportData" prefWidth="280.0" text="Экспортировать все данные" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="32.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Профиль пользователя (скрыто для админа) -->
+            <VBox fx:id="profileSection" spacing="5.0" styleClass="card" visible="false" managed="false" xmlns="http://javafx.com/javafx">
+               <children>
+                  <Label text="Профиль пользователя" styleClass="section-header" />
+                  <Separator />
+                  <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Имя пользователя:" />
+                        <TextField fx:id="usernameField" promptText="Введите имя пользователя" editable="false" />
+                        <Label text="Email:" />
+                        <TextField fx:id="emailField" promptText="Введите email" editable="false" />
+                        <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                           <children>
+                              <Button fx:id="editProfileButton" mnemonicParsing="false" onAction="#handleEditProfile" prefWidth="120.0" text="Изменить" />
+                              <Button fx:id="saveProfileButton" mnemonicParsing="false" onAction="#handleUpdateProfile" prefWidth="120.0" text="Сохранить" visible="false" managed="false" />
+                              <Button fx:id="cancelProfileButton" mnemonicParsing="false" onAction="#handleCancelProfile" prefWidth="120.0" text="Отмена" visible="false" managed="false" styleClass="secondary" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="32.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Безопасность (скрыто для админа) -->
+            <VBox fx:id="securitySection" spacing="5.0" styleClass="card" visible="false" managed="false" xmlns="http://javafx.com/javafx">
+               <children>
+                  <Label text="Безопасность" styleClass="section-header" />
+                  <Separator />
+                  <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Текущий пароль:" />
+                        <PasswordField fx:id="currentPasswordField" promptText="Введите текущий пароль" editable="false" />
+                        <Label text="Новый пароль:" />
+                        <PasswordField fx:id="newPasswordField" promptText="Введите новый пароль" editable="false" />
+                        <Label text="Подтвердите новый пароль:" />
+                        <PasswordField fx:id="confirmPasswordField" promptText="Подтвердите новый пароль" editable="false" />
+                        <HBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                           <children>
+                              <Button fx:id="editPasswordButton" mnemonicParsing="false" onAction="#handleEditPassword" prefWidth="120.0" text="Изменить" />
+                              <Button fx:id="savePasswordButton" mnemonicParsing="false" onAction="#handleChangePassword" prefWidth="120.0" text="Сохранить" visible="false" managed="false" />
+                              <Button fx:id="cancelPasswordButton" mnemonicParsing="false" onAction="#handleCancelPassword" prefWidth="120.0" text="Отмена" visible="false" managed="false" styleClass="secondary" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="32.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Выход из аккаунта -->
+            <VBox spacing="5.0" styleClass="card" xmlns="http://javafx.com/javafx">
+               <children>
+                  <Label text="Выход из аккаунта" styleClass="section-header" />
+                  <Separator />
+                  <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Выйти из текущего аккаунта и вернуться к экрану входа" />
+                        <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#handleLogout" prefWidth="280.0" styleClass="danger" text="Выход из аккаунта" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="32.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            
+            <!-- О программе -->
+            <VBox spacing="5.0" styleClass="card" xmlns="http://javafx.com/javafx">
+               <children>
+                  <Label text="О программе" styleClass="section-header" />
+                  <Separator />
+                  <VBox spacing="5.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Система учета личного бюджета" styleClass="header" />
+                        <Label text="Версия: 1.0.0" />
+                        <Label text="Приложение для управления личными финансами" />
+                        <Label text="© 2025 Все права защищены" />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="32.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+      </VBox>
+   </content>
+</ScrollPane>

@@ -1,0 +1,189 @@
+@startuml Инфологическая модель данных - Система учета личного бюджета
+
+!define PK(x) <b>x</b>
+!define FK(x) <i>x</i>
+!define UK(x) <u>x</u>
+
+skinparam linetype ortho
+skinparam roundcorner 10
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 10
+
+' Определение цветов для различных типов сущностей
+skinparam entity {
+    BackgroundColor #E8F4F8
+    BorderColor #0066CC
+    FontSize 11
+    FontStyle bold
+}
+skinparam relationship {
+    FontSize 10
+}
+
+' ============================================
+' СУЩНОСТИ
+' ============================================
+
+entity "users" as users {
+    * PK(id) : INT <<PK,AI>>
+    --
+    * UK(username) : VARCHAR(255)
+    * UK(email) : VARCHAR(255)
+    * password : VARCHAR(255)
+    * role : VARCHAR(10)
+    * default_currency : VARCHAR(10)
+    * created_at : TIMESTAMP
+    --
+    **Индексы:**
+    idx_users_role
+    --
+    **Ограничения:**
+    role IN ('ADMIN', 'USER')
+    default_currency IN ('BYN','USD','EUR','RUB','PLN','CNY')
+}
+
+entity "accounts" as accounts {
+    * PK(id) : INT <<PK,AI>>
+    --
+    * FK(user_id) : INT
+    * name : VARCHAR(255)
+    * account_type : VARCHAR(50)
+    * balance : DECIMAL(15,2)
+    * currency : VARCHAR(10)
+    * created_at : TIMESTAMP
+    --
+    **Индексы:**
+    idx_accounts_user_id
+}
+
+entity "categories" as categories {
+    * PK(id) : INT <<PK,AI>>
+    --
+    * FK(user_id) : INT
+    * name : VARCHAR(255)
+    * type : VARCHAR(10)
+    * description : TEXT
+    * created_at : TIMESTAMP
+    --
+    **Индексы:**
+    idx_categories_user_id
+    --
+    **Ограничения:**
+    UNIQUE(user_id, name)
+    type IN ('INCOME', 'EXPENSE')
+}
+
+entity "transactions" as transactions {
+    * PK(id) : INT <<PK,AI>>
+    --
+    * FK(user_id) : INT
+    * FK(account_id) : INT
+    * FK(category_id) : INT
+    * type : VARCHAR(10)
+    * amount : DECIMAL(15,2)
+    * description : TEXT
+    * transaction_date : TIMESTAMP
+    --
+    **Индексы:**
+    idx_transactions_user_id
+    idx_transactions_account_id
+    idx_transactions_category_id
+    idx_transactions_date
+    --
+    **Ограничения:**
+    type IN ('INCOME', 'EXPENSE')
+    amount > 0
+}
+
+entity "budgets" as budgets {
+    * PK(id) : INT <<PK,AI>>
+    --
+    * FK(user_id) : INT
+    * name : VARCHAR(255)
+    * start_date : DATE
+    * end_date : DATE
+    * total_amount : DECIMAL(15,2)
+    * currency : VARCHAR(10)
+    o FK(category_id) : INT
+    * created_at : TIMESTAMP
+    --
+    **Индексы:**
+    idx_budgets_user_id
+    --
+    **Ограничения:**
+    total_amount > 0
+}
+
+
+' ============================================
+' СВЯЗИ (ОТНОШЕНИЯ)
+' ============================================
+
+' Связи users с другими сущностями
+users ||--o{ accounts : "имеет\n(CASCADE)"
+users ||--o{ categories : "имеет\n(CASCADE)"
+users ||--o{ transactions : "совершает\n(CASCADE)"
+users ||--o{ budgets : "планирует\n(CASCADE)"
+
+' Связи accounts с transactions
+accounts ||--o{ transactions : "используется в\n(CASCADE)"
+
+' Связи categories с transactions
+categories ||--o{ transactions : "классифицирует\n(CASCADE)"
+
+' Связи categories с budgets (необязательная)
+categories }o--|| budgets : "может быть связана\n(SET NULL)"
+
+' ============================================
+' ЛЕГЕНДА
+' ============================================
+
+legend right
+    |= Обозначения =|
+    | PK | Первичный ключ (Primary Key) |
+    | FK | Внешний ключ (Foreign Key) |
+    | UK | Уникальный ключ (Unique Key) |
+    | AI | Автоинкремент (Auto Increment) |
+    | * | Обязательное поле (NOT NULL) |
+    | o | Необязательное поле (NULL) |
+    | ||--o{ | Один ко многим (1:N) |
+    | }o--|| | Многие к одному (N:1) |
+    | CASCADE | Каскадное удаление |
+    | SET NULL | Установка NULL при удалении |
+endlegend
+
+' ============================================
+' ПРИМЕЧАНИЯ
+' ============================================
+
+note right of users
+    **Сущность: Пользователи**
+    
+    Хранит информацию о пользователях системы.
+    Каждый пользователь имеет уникальные username и email.
+    Роль определяет права доступа (ADMIN или USER).
+    default_currency - валюта по умолчанию для пользователя.
+end note
+
+note right of transactions
+    **Сущность: Транзакции**
+    
+    Хранит все финансовые операции (доходы и расходы).
+    Валюта транзакции определяется через связь
+    с accounts (account.currency).
+    При создании транзакции автоматически
+    обновляется баланс счета.
+end note
+
+note right of budgets
+    **Сущность: Бюджеты**
+    
+    Представляет периодические бюджеты пользователя.
+    category_id необязателен и позволяет
+    создать бюджет для конкретной категории.
+    Если category_id = NULL, бюджет общий.
+end note
+
+@enduml
+

@@ -1,0 +1,72 @@
+@startuml Диаграмма последовательности - Создание счета
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam sequenceArrowThickness 2
+skinparam roundcorner 10
+skinparam maxmessagesize 60
+skinparam sequenceParticipant underline
+
+title Создание счета
+
+actor Пользователь as User
+participant "CreateAccountController" as CreateUI
+participant "AccountService" as AccountService
+participant "ServerClient" as Client
+participant "ClientHandler" as Handler
+participant "RequestHandler" as RequestHandler
+participant "AccountDAO" as AccountDAO
+database "MySQL Database" as DB
+
+User -> CreateUI: Заполняет форму и нажимает "Создать"
+activate CreateUI
+
+CreateUI -> CreateUI: Валидация данных
+
+CreateUI -> AccountService: createAccount(name, type, balance, currency)
+activate AccountService
+
+AccountService -> Client: sendRequest(CREATE_ACCOUNT, ...)
+activate Client
+
+Client -> Handler: TCP Socket запрос
+activate Handler
+
+Handler -> RequestHandler: handleCreateAccount(userId, name, type, balance, currency)
+activate RequestHandler
+
+RequestHandler -> RequestHandler: Валидация данных
+
+RequestHandler -> AccountDAO: createAccount(account)
+activate AccountDAO
+
+AccountDAO -> DB: INSERT INTO accounts
+activate DB
+DB --> AccountDAO: Результат
+deactivate DB
+
+AccountDAO --> RequestHandler: true/false
+deactivate AccountDAO
+
+alt Успех
+    RequestHandler --> Handler: OK
+    Handler --> Client: OK
+    Client --> AccountService: OK
+    AccountService --> CreateUI: true
+    CreateUI --> User: Уведомление об успехе
+else Ошибка
+    RequestHandler --> Handler: ERROR
+    Handler --> Client: ERROR
+    Client --> AccountService: ERROR
+    AccountService --> CreateUI: false
+    CreateUI --> User: Сообщение об ошибке
+end
+
+deactivate RequestHandler
+deactivate Handler
+deactivate Client
+deactivate AccountService
+deactivate CreateUI
+
+@enduml
+

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.client.controller.ExportDialogController">
+   <children>
+      <Label text="Экспорт данных аналитики" styleClass="header" />
+      <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label text="Название файла:" />
+            <TextField fx:id="fileNameField" promptText="Введите название файла" />
+         </children>
+      </VBox>
+      <VBox spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Label text="Тип файла:" />
+            <ComboBox fx:id="fileTypeComboBox" prefWidth="200.0" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" xmlns="http://javafx.com/javafx">
+         <children>
+            <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleCancel" text="Отмена" styleClass="secondary" />
+            <Button fx:id="exportButton" mnemonicParsing="false" onAction="#handleExport" text="Экспорт" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
+

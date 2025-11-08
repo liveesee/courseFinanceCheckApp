@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.client.controller.AuthController">
+   <center>
+      <StackPane prefHeight="400.0" prefWidth="500.0" BorderPane.alignment="CENTER">
+         <children>
+            <!-- Форма входа (по умолчанию видимая) -->
+            <VBox fx:id="loginForm" alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx">
+               <padding>
+                  <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+               </padding>
+               <children>
+                  <Label text="Вход в систему" textAlignment="CENTER" styleClass="title">
+                     <VBox.margin>
+                        <Insets bottom="30.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TextField fx:id="loginUsernameField" promptText="Имя пользователя" prefWidth="300.0" styleClass="auth-field" />
+                  <PasswordField fx:id="loginPasswordField" promptText="Пароль" prefWidth="300.0" styleClass="auth-field" />
+                  <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLogin" prefWidth="300.0" text="Войти" />
+                  <HBox alignment="CENTER" spacing="5.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Нет аккаунта? " />
+                        <Hyperlink fx:id="registerLink" onAction="#showRegisterForm" text="Зарегистрироваться сейчас" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- Форма регистрации (по умолчанию скрытая) -->
+            <VBox fx:id="registerForm" alignment="CENTER" spacing="15.0" visible="false" xmlns="http://javafx.com/javafx">
+               <padding>
+                  <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+               </padding>
+               <children>
+                  <Label text="Регистрация нового пользователя" textAlignment="CENTER" styleClass="title">
+                     <VBox.margin>
+                        <Insets bottom="30.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TextField fx:id="registerUsernameField" promptText="Имя пользователя" prefWidth="300.0" styleClass="auth-field" />
+                  <TextField fx:id="registerEmailField" promptText="Email" prefWidth="300.0" styleClass="auth-field" />
+                  <PasswordField fx:id="registerPasswordField" promptText="Пароль" prefWidth="300.0" styleClass="auth-field" />
+                  <Button fx:id="registerButton" mnemonicParsing="false" onAction="#handleRegister" prefWidth="300.0" text="Зарегистрироваться" />
+                  <HBox alignment="CENTER" spacing="5.0" xmlns="http://javafx.com/javafx">
+                     <children>
+                        <Label text="Уже есть аккаунт? " />
+                        <Hyperlink fx:id="loginLink" onAction="#showLoginForm" text="Войти" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+   </center>
+</BorderPane>
+

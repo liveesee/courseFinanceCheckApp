@@ -1,0 +1,26 @@
+ПРАВИЛЬНАЯ КОМАНДА ДЛЯ ЗАПУСКА (решает проблему "Two versions of module"):
+
+# 1. Скомпилировать
+mvn clean compile
+
+# 2. Очистить и создать временную директорию только с версией 17.0.2
+rm -rf /tmp/javafx-modules
+mkdir -p /tmp/javafx-modules
+
+# 3. Скопировать ТОЛЬКО версию 17.0.2 (как в pom.xml), исключая sources/javadoc
+find ~/.m2/repository/org/openjfx -name "*17.0.2*mac*.jar" 2>/dev/null | grep -v sources | grep -v javadoc | xargs -I {} cp {} /tmp/javafx-modules/
+
+# 4. Проверить, что скопировались только нужные файлы
+echo "Скопированные модули:"
+ls -1 /tmp/javafx-modules/*.jar
+
+# 5. Запустить с чистой директорией модулей
+CLASSPATH="target/classes:$(mvn dependency:build-classpath -q -DincludeScope=runtime 2>/dev/null | tail -1)"
+java --module-path /tmp/javafx-modules \
+     --add-modules javafx.controls,javafx.fxml \
+     --add-opens javafx.base/javafx.util=ALL-UNNAMED \
+     --add-opens javafx.controls/javafx.scene.control=ALL-UNNAMED \
+     --add-opens javafx.fxml/javafx.fxml=ALL-UNNAMED \
+     -cp "$CLASSPATH" \
+     org.example.client.MainApp
+

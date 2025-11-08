@@ -1,0 +1,160 @@
+@startuml Архитектура системы учета личного бюджета
+!theme plain
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+title Совмещенная диаграмма развертывания и компонентов\nСистема учета личного бюджета
+
+' ========== УЗЛЫ РАЗВЕРТЫВАНИЯ ==========
+node "Клиентская машина" as ClientNode {
+    component "JavaFX Application" as ClientApp
+    component "MainApp" as MainApp
+    package "Controllers Layer" as Controllers {
+        component "MainController"
+        component "AuthController"
+        component "AccountsController"
+        component "TransactionsController"
+        component "CategoriesController"
+        component "BudgetsController"
+        component "AnalyticsController"
+        component "SettingsController"
+        component "UsersManagementController"
+    }
+    package "Services Layer" as ClientServices {
+        component "AuthService"
+        component "AccountService"
+        component "TransactionService"
+        component "CategoryService"
+        component "BudgetService"
+        component "AnalyticsService"
+        component "UserService"
+        component "BudgetGoalService"
+    }
+    package "Network Layer" as ClientNetwork {
+        component "ServerClient"
+    }
+    package "Models" as ClientModels {
+        component "UserSession"
+    }
+    package "Utils" as ClientUtils {
+        component "Protocol" as ClientProtocol
+        component "ToastNotification"
+    }
+}
+
+node "Серверная машина" as ServerNode {
+    component "Server Application" as ServerApp
+    component "Server" as ServerMain
+    component "ClientHandler" as ClientHandler
+    component "RequestHandler" as RequestHandler
+    package "Services Layer" as ServerServices {
+        component "AnalyticsService" as ServerAnalytics
+        component "BackupService"
+        component "ExcelReportService"
+    }
+    package "DAO Layer" as DAOLayer {
+        component "UserDAO"
+        component "AccountDAO"
+        component "TransactionDAO"
+        component "CategoryDAO"
+        component "BudgetDAO"
+        component "BudgetLimitDAO"
+        component "BudgetGoalDAO"
+    }
+    component "Database Manager" as DBManager
+    package "Models" as ServerModels {
+        component "User"
+        component "Account"
+        component "Transaction"
+        component "Category"
+        component "Budget"
+        component "BudgetLimit"
+        component "BudgetGoal"
+    }
+    package "Config" as ServerConfigPackage {
+        component "ServerConfig" as ServerConfigClass
+    }
+    package "Utils" as ServerUtils {
+        component "Protocol" as ServerProtocol
+    }
+    
+    database "MySQL Database" as MySQL
+    component "users" as UsersTable
+    component "accounts" as AccountsTable
+    component "transactions" as TransactionsTable
+    component "categories" as CategoriesTable
+    component "budgets" as BudgetsTable
+    component "budget_limits" as BudgetLimitsTable
+    component "budget_goals" as BudgetGoalsTable
+}
+
+' ========== СВЯЗИ ВНУТРИ КЛИЕНТА ==========
+ClientApp --> MainApp
+MainApp --> Controllers : manages
+MainApp --> ClientServices : initializes
+Controllers --> ClientServices : uses
+ClientServices --> ClientNetwork : uses
+ClientServices --> ClientModels : uses
+ClientNetwork --> ClientUtils : uses Protocol
+Controllers --> ClientUtils : uses ToastNotification
+
+' ========== СВЯЗИ ВНУТРИ СЕРВЕРА ==========
+ServerApp --> ServerMain
+ServerMain --> ClientHandler : creates
+ClientHandler --> RequestHandler : delegates
+RequestHandler --> DAOLayer : uses
+RequestHandler --> ServerServices : uses
+DAOLayer --> DBManager : uses
+ServerServices --> DAOLayer : uses
+RequestHandler --> ServerModels : uses
+ServerMain --> ServerConfigPackage : uses
+ClientHandler --> ServerUtils : uses Protocol
+
+' ========== СВЯЗИ МЕЖДУ КЛИЕНТОМ И СЕРВЕРОМ ==========
+ClientNetwork --> ServerMain : TCP Socket\n(port 8888)
+ClientNetwork ..> ServerUtils : Protocol messages
+
+' ========== СВЯЗИ С БАЗОЙ ДАННЫХ ==========
+DBManager --> MySQL : JDBC connection
+MySQL --> UsersTable
+MySQL --> AccountsTable
+MySQL --> TransactionsTable
+MySQL --> CategoriesTable
+MySQL --> BudgetsTable
+MySQL --> BudgetLimitsTable
+MySQL --> BudgetGoalsTable
+
+' ========== ЗАВИСИМОСТИ DAO ==========
+UserDAO --> UsersTable : SQL queries
+AccountDAO --> AccountsTable : SQL queries
+TransactionDAO --> TransactionsTable : SQL queries
+CategoryDAO --> CategoriesTable : SQL queries
+BudgetDAO --> BudgetsTable : SQL queries
+BudgetLimitDAO --> BudgetLimitsTable : SQL queries
+BudgetGoalDAO --> BudgetGoalsTable : SQL queries
+
+' ========== АННОТАЦИИ ==========
+note right of ClientNode
+  **Клиентское приложение**
+  - JavaFX GUI
+  - MVC архитектура
+  - Сетевой клиент для TCP
+end note
+
+note right of ServerNode
+  **Серверное приложение**
+  - Многопоточный TCP сервер
+  - Thread Pool (ExecutorService)
+  - DAO паттерн
+  - Бизнес-логика на сервере
+end note
+
+note bottom of MySQL
+  **База данных MySQL**
+  - 7 связанных таблиц
+  - Foreign Keys с CASCADE
+  - Индексы для оптимизации
+end note
+
+@enduml
+
